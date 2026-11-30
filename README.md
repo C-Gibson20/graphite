@@ -17,20 +17,24 @@ conda activate graphite
 pytest
 ```
 
-### pip
+### Installing with pip
 
-Graphite requires Python 3.10 or newer and `graph-tool`. For Ubuntu:  
-```bash
-apt-get install python3-graph-tool
-```  
-
-For other graph-tool installation options, see the [graph-tool installation documentation](https://graph-tool.skewed.de/installation.html).
-
-Then install [graphite-ir from PyPI](https://pypi.org/project/graphite-ir/):
+Graphite requires Python 3.11 or newer and Heterograph 2.1 or newer.
+Heterograph is distributed through Conda, so install it first. Its Python
+distribution name is `imperial-cc-heterograph`; this lets pip recognize the
+Conda-installed package when installing Graphite from this checkout:
 
 ```bash
-python -m pip install graphite-ir
+conda create -n graphite -c ckiddo74 -c conda-forge python=3.12 heterograph=2.1 pip
+conda activate graphite
+python -m pip install .
 ```
+
+Run the final command from the Graphite repository root.
+
+After a Graphite release with the corrected Heterograph dependency is published
+to PyPI, you can install that release with `python -m pip install graphite-ir`
+in an environment where Heterograph is already installed through Conda.
 
 ## Examples
 

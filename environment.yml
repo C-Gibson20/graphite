@@ -1,15 +1,12 @@
 name: graphite
 
 channels:
+  - ckiddo74
   - conda-forge
-  - defaults
 
 dependencies:
   - python=3.12
-  - graph-tool=3.0
-  - graphviz
-  - python-graphviz
-  - pandoc
+  - heterograph=2.1
   - pip
   - pytest
   - pip:
