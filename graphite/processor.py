@@ -112,7 +112,8 @@ class GraphProcessor:
 
         preserved_ids = L & R
         deleted_ids   = L - R
-        created_ids   = R - L
+        # Ordered, so that new vertex ids don't depend on Python's hash seed.
+        created_ids   = [i for i in rewrite_pattern_graph.pmap['ids'] if i not in L]
 
         LE = set([(find_pattern_graph.pmap[s]['id'],
                    find_pattern_graph.pmap[t]['id']) for (s, t) in find_pattern_graph.edges])
@@ -120,7 +121,7 @@ class GraphProcessor:
         RE = set([(rewrite_pattern_graph.pmap[s]['id'],
                    rewrite_pattern_graph.pmap[t]['id']) for (s, t) in rewrite_pattern_graph.edges])    
 
-        add_internal_edges    = RE - LE      
+        add_internal_edges    = sorted(RE - LE)
         remove_internal_edges = LE - RE  
 
         if 0:
